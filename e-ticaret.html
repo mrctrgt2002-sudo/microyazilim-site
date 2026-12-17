@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-ticaret sitesi | MicroYazılım</title>
+<meta name="description" content="Ürün kataloğu, sepet, kartla ödeme, kargo ve sipariş yönetimi hazır; kendi markanla çalışan bir online mağaza.">
+<meta property="og:title" content="E-ticaret sitesi | MicroYazılım">
+<meta property="og:description" content="Ürün kataloğu, sepet, kartla ödeme, kargo ve sipariş yönetimi hazır; kendi markanla çalışan bir online mağaza.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://microyazilim.vercel.app/e-ticaret">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://microyazilim.vercel.app/e-ticaret">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<canvas id="matrix"></canvas>
+<div class="vignette"></div><div class="scan"></div>
+<header>
+  <nav>
+    <a href="/" class="logo"><span class="chip">&lt;/&gt;</span>Micro<b>Yazılım</b></a>
+    <div class="links" id="links">
+      <a href="/#hizmetler">Hizmetler</a><a href="/#projeler">Projeler</a><a href="/#surec">Süreç</a><a href="/#sss">SSS</a><a href="/#iletisim">İletişim</a>
+    </div>
+    <a class="cta" href="https://wa.me/905388180344" target="_blank" rel="noopener">Teklif al</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menü">☰</button>
+  </nav>
+</header>
+<main>
+<div class="svc-hero">
+  <div>
+    <div class="crumbs"><a href="/">ana sayfa</a> / <a href="/#hizmetler">hizmetler</a> / e-ticaret siteleri</div>
+    <span class="tag">// hizmet: e-ticaret</span>
+    <h1>Ürünlerini <span class="glow">7/24</span><br>online sat.</h1>
+    <div class="typed" id="typed" data-words='&gt; magaza.kur()|&gt; urun.ekle(120)|&gt; odeme.sanalPOS()|&gt; kargo.takip()'></div>
+    <p class="lead">Ürün kataloğu, sepet, kartla ödeme, kargo ve sipariş yönetimi hazır; kendi markanla çalışan bir online mağaza.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://wa.me/905388180344?text=Merhaba%20MicroYaz%C4%B1l%C4%B1m%2C%20e-ticaret%20siteleri%20hizmeti%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan teklif al</a>
+      <a class="btn" href="#dahil">Neler dahil?</a>
+    </div>
+  </div>
+  <div class="pc">
+    <div class="monitor"><div class="screen on" id="screen"><div class="code" id="code"></div><div class="flash"></div></div></div>
+    <div class="stand"></div><div class="base"></div>
+    <div class="led" id="led"></div>
+  </div>
+<template class="prog"><span class="c">// magaza.js</span>
+sepet.ekle(<span class="s">"Ürün #24"</span>, 2)
+<span class="k">await</span> odeme.al({
+  yontem: <span class="s">"kredi kartı"</span>,
+  taksit: <span class="s">3</span>
+})
+kargo.olustur()
+<span class="s">✔ Sipariş alındı</span></template>
+<template class="prog"><span class="c">// siparis_paneli</span>
+bugun      <span class="s">18 sipariş</span>
+bekleyen   <span class="s">4</span>
+kargoda    <span class="s">11</span>
+stok_az    <span class="k">3 ürün</span>
+
+<span class="s">✔ Panel güncel</span></template>
+
+</div>
+
+<section class="reveal">
+  <div class="eyebrow">01 // türler</div>
+  <h2>Neler yapıyoruz?</h2>
+  <p class="sub">E-ticaret siteleri kapsamında hazırladığımız işler.</p>
+  <div class="grid"><div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></div><h3>Ürün kataloğu</h3><p>Kategoriler, filtreler, varyantlar (beden, renk) ve ürün galerileri.</p></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div><h3>Kartla ödeme</h3><p>Sanal POS veya ödeme kuruluşu ile kredi kartı ve taksit.</p></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Sipariş ve stok paneli</h3><p>Siparişleri, stokları ve müşterileri tek panelden yönet.</p></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h3>Kargo entegrasyonu</h3><p>Kargo etiketi ve takip numarasıyla müşteriye otomatik bilgi.</p></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><h3>Kampanya ve kupon</h3><p>İndirim kodları, kampanyalar ve sepette indirim.</p></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>Mobil mağaza</h3><p>Telefondan alışverişe uygun hızlı ve kolay mağaza.</p></div></div>
+</section>
+
+<section id="dahil" class="reveal">
+  <div class="eyebrow">02 // dahil olanlar</div>
+  <h2>Pakette neler var?</h2>
+  <p class="sub">Kapsam işine göre netleşir; çoğu projede bunlar standart.</p>
+  <ul class="list2"><li>Ürün, kategori ve varyant yönetimi</li><li>Sanal POS / ödeme entegrasyonu</li><li>Üyelik, favoriler ve sipariş geçmişi</li><li>Kargo takibi ve e-posta bildirimleri</li><li>Kupon ve kampanya sistemi</li><li>Mesafeli satış ve KVKK sayfaları için şablon</li><li>WhatsApp sipariş butonu</li><li>Kurulum sonrası eğitim ve destek</li></ul>
+</section>
+
+<section class="reveal">
+  <div class="eyebrow">03 // süreç</div>
+  <h2>Nasıl ilerliyoruz?</h2>
+  <div class="steps" style="margin-top:30px">
+    <div class="step"><h3>Tanışma</h3><p>WhatsApp'tan ne istediğini anlat.</p></div>
+    <div class="step"><h3>Teklif</h3><p>Kapsam, süre ve fiyat netleşir.</p></div>
+    <div class="step"><h3>Üretim</h3><p>Aşama aşama sana gösteririz.</p></div>
+    <div class="step"><h3>Teslim</h3><p>Teslim ve sonrasında destek.</p></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="eyebrow">04 // sss</div>
+  <h2>Sık sorulanlar</h2>
+  <div style="max-width:800px"><details><summary>Kartla ödeme için ne gerekli?</summary><p>Bankandan sanal POS ya da bir ödeme kuruluşundan hesap açman yeterli; entegrasyonu biz yaparız.</p></details><details><summary>Kaç ürün ekleyebilirim?</summary><p>Ürün sayısında sınır yok; toplu ürün yüklemesi de yapılabilir.</p></details><details><summary>Instagram'dan satıyorum, siteye geçebilir miyim?</summary><p>Evet. Ürünlerini siteye taşır, Instagram'dan siteye yönlendirme kurarız.</p></details></div>
+</section>
+
+<section class="reveal">
+  <div class="ctaband">
+    <h2>E-ticaret siteleri için teklif al</h2>
+    <p>Kısaca ne istediğini yaz, en kısa sürede dönüş yapalım.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://wa.me/905388180344?text=Merhaba%20MicroYaz%C4%B1l%C4%B1m%2C%20e-ticaret%20siteleri%20hizmeti%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp: 0538 818 03 44</a>
+      <a class="btn" href="https://instagram.com/microyazilimofficial" target="_blank" rel="noopener">Instagram'dan yaz</a>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="eyebrow">05 // diğer hizmetler</div>
+  <h2>Bunlara da bak</h2>
+  <div class="grid" style="margin-top:30px"><a class="card" href="/web-sitesi"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg></div><h3>Web sitesi</h3><span class="more">detaylı bilgi →</span></a><a class="card" href="/yazilim"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13 4l-2 16"/></svg></div><h3>Yazılım ve uygulama</h3><span class="more">detaylı bilgi →</span></a><a class="card" href="/drone-cekimi"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg></div><h3>Drone çekimi</h3><span class="more">detaylı bilgi →</span></a><a class="card" href="/video-editorlugu"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div><h3>Video editörlüğü</h3><span class="more">detaylı bilgi →</span></a><a class="card" href="/grafik-tasarim"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/></svg></div><h3>Grafik ve UI/UX</h3><span class="more">detaylı bilgi →</span></a></div>
+</section>
+</main>
+<footer>
+  <div class="mono">&lt;MicroYazılım /&gt;</div>
+  <div class="fgrid">
+    <div><h4>HİZMETLER</h4><a href="/web-sitesi">Web sitesi</a><a href="/e-ticaret">E-ticaret siteleri</a><a href="/yazilim">Yazılım ve uygulama</a><a href="/drone-cekimi">Drone çekimi</a><a href="/video-editorlugu">Video editörlüğü</a><a href="/grafik-tasarim">Grafik ve UI/UX</a></div>
+    <div><h4>SAYFALAR</h4><a href="/">Ana sayfa</a><a href="/#projeler">Projeler</a><a href="/#surec">Süreç</a><a href="/#sss">SSS</a></div>
+    <div><h4>İLETİŞİM</h4><a href="https://wa.me/905388180344" target="_blank" rel="noopener">WhatsApp: 0538 818 03 44</a><a href="https://instagram.com/microyazilimofficial" target="_blank" rel="noopener">Instagram: @microyazilimofficial</a></div>
+  </div>
+  <p style="margin-top:22px">© <span id="yil"></span> MicroYazılım</p>
+</footer>
+
+<a class="wa-float" href="https://wa.me/905388180344" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+<script src="/app.js"></script>
+</body>
+</html>
