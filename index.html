@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MicroYazılım | Web, E-Ticaret, Drone ve Video</title>
+<meta name="description" content="MicroYazılım: web sitesi, e-ticaret sitesi, yazılım, drone çekimi ve video editörlüğü.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --ink:#fff; --mute:#9aa6b8; --blue:#1e8bff; --cyan:#4fd2ff; --line:rgba(79,210,255,.18);
+  --card:rgba(6,14,28,.72); --mono:'JetBrains Mono',monospace; --head:'Space Grotesk',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#matrix{position:fixed;inset:0;z-index:0;opacity:.55}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.85) 100%)}
+.scan{position:fixed;inset:0;z-index:2;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+main,header,footer{position:relative;z-index:3}
+
+/* Açılış: bilgisayar açılıyor */
+#boot{position:fixed;inset:0;z-index:100;background:#000;display:flex;align-items:center;justify-content:center}
+#boot .crt{width:100%;height:2px;background:var(--cyan);box-shadow:0 0 30px var(--cyan),0 0 80px var(--blue);
+  animation:crtOn 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+#boot .log{position:absolute;left:8vw;top:20vh;font:14px/1.9 var(--mono);color:var(--cyan);opacity:0;white-space:pre}
+#boot.done{animation:bootOut .6s ease forwards}
+@keyframes crtOn{0%{transform:scaleX(0);height:2px}45%{transform:scaleX(1);height:2px}100%{transform:scaleX(1);height:100vh;opacity:0}}
+@keyframes bootOut{to{opacity:0;visibility:hidden}}
+
+/* Üst menü */
+header{position:sticky;top:0;backdrop-filter:blur(10px);background:rgba(0,0,0,.6);border-bottom:1px solid var(--line)}
+nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 22px}
+.logo{font:700 22px var(--head);letter-spacing:.5px;display:flex;align-items:center;gap:10px}
+.logo b{color:var(--blue)}
+.logo .chip{width:30px;height:30px;border:2px solid var(--blue);border-radius:7px;display:grid;place-items:center;
+  font:700 13px var(--mono);color:var(--cyan);box-shadow:0 0 14px rgba(30,139,255,.6)}
+.links{display:flex;gap:26px;font-size:15px;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.cta{background:var(--blue);color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;font-size:14px;
+  box-shadow:0 0 22px rgba(30,139,255,.55)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:#fff;padding:8px 12px;border-radius:8px;font-size:18px}
+
+/* Hero */
+.hero{max-width:1200px;margin:auto;padding:90px 22px 70px;display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
+.tag{font:13px var(--mono);color:var(--cyan);border:1px solid var(--line);display:inline-block;padding:6px 12px;border-radius:30px;margin-bottom:22px}
+h1{font:700 clamp(40px,6vw,72px)/1.03 var(--head);letter-spacing:-1.5px}
+h1 .glow{color:var(--blue);text-shadow:0 0 30px rgba(30,139,255,.7)}
+.typed{font:18px var(--mono);color:var(--cyan);margin:22px 0 30px;min-height:28px}
+.typed::after{content:"_";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{color:var(--mute);font-size:18px;max-width:520px;margin-bottom:32px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:14px 24px;border-radius:12px;font-weight:600;border:1px solid var(--line);transition:.2s}
+.btn.primary{background:var(--blue);border-color:var(--blue);box-shadow:0 0 26px rgba(30,139,255,.5)}
+.btn:hover{transform:translateY(-2px);border-color:var(--cyan)}
+
+/* Açılıp kapanan bilgisayar */
+.pc{position:relative;margin:auto;width:100%;max-width:470px}
+.monitor{background:#0b0f16;border:3px solid #1c2533;border-radius:18px;padding:16px;box-shadow:0 0 60px rgba(30,139,255,.25)}
+.screen{position:relative;height:280px;border-radius:8px;background:#000;overflow:hidden}
+.screen .code{position:absolute;inset:0;padding:14px;font:12.5px/1.65 var(--mono);color:#cfe8ff;white-space:pre;transform-origin:center}
+.screen .code .k{color:var(--blue)} .screen .code .s{color:var(--cyan)} .screen .code .c{color:#5b6b80}
+.screen .flash{position:absolute;left:0;right:0;top:50%;height:2px;background:#fff;box-shadow:0 0 25px #fff,0 0 60px var(--cyan);transform:scaleX(0);opacity:0}
+.screen.off .code{animation:crtOff .55s ease-in forwards}
+.screen.off .flash{animation:dot .9s ease forwards}
+.screen.on .code{animation:crtOnS .6s ease-out forwards}
+@keyframes crtOff{0%{transform:scale(1,1);filter:brightness(1)}60%{transform:scale(1,.004);filter:brightness(3)}100%{transform:scale(0,.004);opacity:0}}
+@keyframes crtOnS{0%{transform:scale(0,.004);opacity:1;filter:brightness(3)}40%{transform:scale(1,.004)}100%{transform:scale(1,1);filter:brightness(1)}}
+@keyframes dot{0%{transform:scaleX(1);opacity:1}60%{transform:scaleX(.02);opacity:1}100%{transform:scaleX(0);opacity:0}}
+.stand{width:90px;height:46px;margin:auto;background:linear-gradient(#1c2533,#0b0f16);clip-path:polygon(30% 0,70% 0,85% 100%,15% 100%)}
+.base{width:200px;height:10px;margin:auto;border-radius:10px;background:#1c2533}
+.led{position:absolute;right:30px;bottom:66px;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.led.off{background:#333;box-shadow:none}
+
+/* Bölümler */
+section{max-width:1200px;margin:auto;padding:90px 22px}
+.eyebrow{font:13px var(--mono);color:var(--cyan);margin-bottom:12px}
+h2{font:700 clamp(30px,4vw,46px)/1.1 var(--head);letter-spacing:-.8px;margin-bottom:16px}
+.sub{color:var(--mute);max-width:640px;margin-bottom:46px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;backdrop-filter:blur(6px);transition:.25s;position:relative;overflow:hidden}
+.card:hover{border-color:var(--blue);transform:translateY(-4px);box-shadow:0 10px 40px rgba(30,139,255,.18)}
+.card .ic{width:50px;height:50px;border-radius:12px;display:grid;place-items:center;background:rgba(30,139,255,.12);border:1px solid var(--line);margin-bottom:18px}
+.card .ic svg{width:26px;height:26px;stroke:var(--cyan);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font:700 20px var(--head);margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px}
+.card ul{list-style:none;margin-top:14px;font-size:14px;color:#c8d3e2}
+.card li{padding:3px 0}.card li::before{content:"› ";color:var(--blue);font-family:var(--mono)}
+
+/* Projeler */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{background:transparent;border:1px solid var(--line);color:var(--mute);padding:9px 16px;border-radius:30px;font:13px var(--mono);cursor:pointer}
+.filters button.act{background:var(--blue);border-color:var(--blue);color:#fff}
+.proj{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);transition:.25s}
+.proj:hover{border-color:var(--blue)}
+.proj .thumb{height:170px;position:relative;overflow:hidden;background:#05080f}
+.proj .thumb pre{position:absolute;inset:0;padding:14px;font:11px/1.5 var(--mono);color:rgba(79,210,255,.55)}
+.proj .thumb .badge{position:absolute;left:14px;bottom:14px;font:12px var(--mono);background:rgba(0,0,0,.7);border:1px solid var(--line);padding:5px 10px;border-radius:20px;color:var(--cyan)}
+.proj .body{padding:20px}
+.proj h3{font:700 18px var(--head);margin-bottom:6px}.proj p{color:var(--mute);font-size:14px}
+.proj.hide{display:none}
+
+/* Süreç */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{border-top:2px solid var(--blue);padding-top:20px}
+.step::before{counter-increment:s;content:"0" counter(s);font:700 15px var(--mono);color:var(--cyan)}
+.step h3{font:700 19px var(--head);margin:8px 0 6px}.step p{color:var(--mute);font-size:15px}
+
+/* Rakamlar */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:10px}
+.stat{text-align:center;padding:26px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.stat b{display:block;font:700 30px var(--head);color:var(--blue)}.stat span{color:var(--mute);font-size:14px}
+
+/* SSS */
+details{border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px;background:var(--card)}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--cyan);font-family:var(--mono)}
+details[open] summary::after{content:"−"}
+details p{color:var(--mute);margin-top:10px}
+
+/* İletişim */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cbox{display:flex;align-items:center;gap:18px;padding:24px;border-radius:18px;border:1px solid var(--line);background:var(--card);margin-bottom:16px;transition:.2s}
+.cbox:hover{border-color:var(--blue)}
+.cbox .ic{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:var(--blue);flex:none}
+.cbox .ic svg{width:28px;height:28px;fill:#fff}
+.cbox small{color:var(--mute);font-family:var(--mono);font-size:12px}.cbox strong{display:block;font-size:19px}
+form{padding:28px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+label{display:block;font:12px var(--mono);color:var(--cyan);margin:14px 0 6px}
+input,select,textarea{width:100%;background:#03070e;border:1px solid var(--line);color:#fff;border-radius:10px;padding:12px 14px;font:15px Inter,sans-serif}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)}
+form .btn{margin-top:20px;width:100%;cursor:pointer;color:#fff;font-size:16px}
+.note{color:var(--mute);font-size:13px;margin-top:10px}
+
+footer{border-top:1px solid var(--line);padding:30px 22px;text-align:center;color:var(--mute);font-size:14px;background:rgba(0,0,0,.7)}
+footer .mono{font-family:var(--mono);color:var(--cyan)}
+
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:50;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 24px rgba(37,211,102,.5)}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:50px}
+  .steps,.stats{grid-template-columns:1fr 1fr}
+  .contact{grid-template-columns:1fr}
+  .links{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;background:#000;padding:20px;border-bottom:1px solid var(--line)}
+  .links.open{display:flex}
+  .menu-btn{display:block}
+  .cta{display:none}
+}
+@media (prefers-reduced-motion:reduce){#matrix{display:none}#boot{display:none}}
+</style>
+</head>
+<body>
+
+<div id="boot"><div class="crt"></div><div class="log" id="bootlog"></div></div>
+<canvas id="matrix"></canvas>
+<div class="vignette"></div><div class="scan"></div>
+
+<header>
+  <nav>
+    <a href="#" class="logo"><span class="chip">&lt;/&gt;</span>Micro<b>Yazılım</b></a>
+    <div class="links" id="links">
+      <a href="#hizmetler">Hizmetler</a><a href="#projeler">Projeler</a><a href="#surec">Süreç</a><a href="#sss">SSS</a><a href="#iletisim">İletişim</a>
+    </div>
+    <a class="cta" href="https://wa.me/905388180344" target="_blank" rel="noopener">Teklif al</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menü">☰</button>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <div>
+    <span class="tag">// sistem.baslat() — çevrimiçi</span>
+    <h1>Fikrini koda,<br>görüntüye ve<br><span class="glow">sonuca</span> dönüştür.</h1>
+    <div class="typed" id="typed"></div>
+    <p class="lead">Web sitesi, e-ticaret, yazılım, drone çekimi ve video editörlüğü bir arada. Projeni baştan sona tek ekiple hazırlıyoruz.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://wa.me/905388180344?text=Merhaba%20MicroYaz%C4%B1l%C4%B1m%2C%20proje%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan yaz</a>
+      <a class="btn" href="#projeler">Projeleri gör</a>
+    </div>
+  </div>
+  <div class="pc">
+    <div class="monitor"><div class="screen on" id="screen"><div class="code" id="code"></div><div class="flash"></div></div></div>
+    <div class="stand"></div><div class="base"></div>
+    <div class="led" id="led"></div>
+  </div>
+</div>
+
+<section id="hizmetler" class="reveal">
+  <div class="eyebrow">01 // hizmetler</div>
+  <h2>Ne yapıyoruz?</h2>
+  <p class="sub">Yazılımdan havadan çekime kadar dijital tarafta ihtiyacın olan her şey.</p>
+  <div class="grid">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg></div>
+      <h3>Web sitesi</h3><p>Kurumsal, kişisel ve tanıtım siteleri; hızlı, mobil uyumlu ve Google'da bulunur.</p>
+      <ul><li>Mobil uyumlu tasarım</li><li>Alan adı ve hosting kurulumu</li><li>SEO ve hız ayarı</li></ul></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h11L21 7H6.5"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></div>
+      <h3>E-ticaret siteleri</h3><p>Ürünlerini sergileyip satabileceğin, ödeme ve kargo altyapısı hazır mağazalar.</p>
+      <ul><li>Sanal POS ve ödeme entegrasyonu</li><li>Ürün, stok ve sipariş paneli</li><li>Kampanya ve indirim kodları</li></ul></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13 4l-2 16"/></svg></div>
+      <h3>Yazılım ve uygulama</h3><p>İşine özel paneller, otomasyonlar ve mobil uygulamalar.</p>
+      <ul><li>Yönetim paneli</li><li>Mobil uygulama</li><li>API ve entegrasyon</li></ul></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg></div>
+      <h3>Drone çekimi</h3><p>Mekan, emlak, düğün ve etkinlikler için havadan 4K görüntü.</p>
+      <ul><li>Emlak ve mekan tanıtımı</li><li>Düğün ve organizasyon</li><li>Reklam ve sosyal medya</li></ul></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div>
+      <h3>Video editörlüğü</h3><p>Reels, Shorts, TikTok, reklam ve YouTube videoları için kurgu ve montaj.</p>
+      <ul><li>Kurgu ve renk düzenleme</li><li>Altyazı ve efektler</li><li>Seslendirme ve müzik</li></ul></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/></svg></div>
+      <h3>Grafik ve UI/UX</h3><p>Logo, sosyal medya tasarımı, arayüz ve marka kimliği.</p>
+      <ul><li>Logo ve kurumsal kimlik</li><li>Sosyal medya şablonları</li><li>Uygulama ve site arayüzü</li></ul></div>
+  </div>
+</section>
+
+<section id="projeler" class="reveal">
+  <div class="eyebrow">02 // projeler</div>
+  <h2>Yaptığımız işler</h2>
+  <p class="sub">Hazırladığımız proje türlerinden örnekler. Kategoriye göre filtrele.</p>
+  <div class="filters" id="filters">
+    <button class="act" data-f="hepsi">Hepsi</button><button data-f="web">Web</button><button data-f="eticaret">E-ticaret</button><button data-f="drone">Drone</button><button data-f="video">Video</button>
+  </div>
+  <div class="grid" id="projGrid">
+    <div class="proj" data-c="eticaret"><div class="thumb"><pre>&lt;Sepet urunler={12} /&gt;
+odeme.tamamla()
+kargo.takip("TR...")</pre><span class="badge">E-ticaret</span></div>
+      <div class="body"><h3>Online mağaza</h3><p>Ürün kataloğu, sepet, sanal POS ve sipariş takibi olan tam mağaza.</p></div></div>
+    <div class="proj" data-c="web"><div class="thumb"><pre>&lt;section id="hakkimizda"&gt;
+  responsive: true
+  seo: 98/100</pre><span class="badge">Web sitesi</span></div>
+      <div class="body"><h3>Kurumsal web sitesi</h3><p>Firma tanıtımı, hizmetler, galeri ve iletişim sayfası.</p></div></div>
+    <div class="proj" data-c="drone"><div class="thumb"><pre>irtifa: 120m
+cozunurluk: 4K 60fps
+rota: ● ─── ● ─── ●</pre><span class="badge">Drone</span></div>
+      <div class="body"><h3>Havadan tanıtım filmi</h3><p>Emlak, otel ve mekanlar için drone çekimi ve kurgu.</p></div></div>
+    <div class="proj" data-c="video"><div class="thumb"><pre>timeline ▮▮▮▯▮▮▯▮▮
+format: 9:16
+export → reels.mp4</pre><span class="badge">Video</span></div>
+      <div class="body"><h3>Reels ve Shorts paketi</h3><p>Sosyal medya için altyazılı, efektli dikey videolar.</p></div></div>
+    <div class="proj" data-c="web"><div class="thumb"><pre>api.get("/fiyatlar")
+grafik.ciz(7, 30, 90)
+guncelle(120s)</pre><span class="badge">Web uygulaması</span></div>
+      <div class="body"><h3>Veri ve takip sitesi</h3><p>Canlı verili, grafikli ve takip listeli web uygulaması.</p></div></div>
+    <div class="proj" data-c="eticaret"><div class="thumb"><pre>menu.kategoriler()
+siparis.whatsapp()
+qr.olustur()</pre><span class="badge">E-ticaret</span></div>
+      <div class="body"><h3>Restoran ve kafe sipariş sitesi</h3><p>QR menü ve WhatsApp üzerinden sipariş.</p></div></div>
+  </div>
+</section>
+
+<section id="surec" class="reveal">
+  <div class="eyebrow">03 // süreç</div>
+  <h2>Nasıl çalışıyoruz?</h2>
+  <p class="sub">İlk mesajdan teslime kadar dört adım.</p>
+  <div class="steps">
+    <div class="step"><h3>Tanışma</h3><p>WhatsApp'tan yaz, ne istediğini konuşalım.</p></div>
+    <div class="step"><h3>Teklif</h3><p>Kapsamı, süreyi ve fiyatı netleştirelim.</p></div>
+    <div class="step"><h3>Üretim</h3><p>Tasarım, kod veya çekim; aşama aşama sana gösteririz.</p></div>
+    <div class="step"><h3>Teslim ve destek</h3><p>Yayına alır, sonrasında da destek veririz.</p></div>
+  </div>
+  <div class="stats" style="margin-top:50px">
+    <div class="stat"><b>6</b><span>hizmet alanı</span></div>
+    <div class="stat"><b>4K</b><span>drone görüntü</span></div>
+    <div class="stat"><b>%100</b><span>mobil uyumlu</span></div>
+    <div class="stat"><b>7/24</b><span>WhatsApp iletişim</span></div>
+  </div>
+</section>
+
+<section id="sss" class="reveal">
+  <div class="eyebrow">04 // sss</div>
+  <h2>Sık sorulan sorular</h2>
+  <div style="max-width:800px">
+    <details><summary>Bir web sitesi ne kadar sürede hazır olur?</summary><p>Kapsama göre değişir. Tanıtım siteleri genelde birkaç günde, e-ticaret siteleri birkaç haftada hazır olur.</p></details>
+    <details><summary>Alan adı ve hosting işini siz mi hallediyorsunuz?</summary><p>Evet. Alan adı alımı, hosting kurulumu ve yayına alma dahil hepsini yapabiliriz.</p></details>
+    <details><summary>E-ticaret sitesinde kartla ödeme alabilir miyim?</summary><p>Evet. Sanal POS veya ödeme kuruluşu entegrasyonuyla kartla ödeme alabilirsin.</p></details>
+    <details><summary>Drone çekimini hangi bölgelerde yapıyorsunuz?</summary><p>Yer ve tarih için WhatsApp'tan yaz; uçuş izinlerine uygun bir plan çıkaralım.</p></details>
+    <details><summary>Fiyat almak için ne yapmalıyım?</summary><p>WhatsApp'tan ya da aşağıdaki formdan ne istediğini kısaca yaz, sana teklif dönelim.</p></details>
+  </div>
+</section>
+
+<section id="iletisim" class="reveal">
+  <div class="eyebrow">05 // iletişim</div>
+  <h2>Projeni konuşalım</h2>
+  <p class="sub">En hızlı yol WhatsApp. Instagram'dan da yazabilirsin.</p>
+  <div class="contact">
+    <div>
+      <a class="cbox" href="https://wa.me/905388180344" target="_blank" rel="noopener">
+        <div class="ic" style="background:#25d366"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></div>
+        <div><small>WHATSAPP</small><strong>0538 818 03 44</strong></div></a>
+      <a class="cbox" href="https://instagram.com/microyazilimofficial" target="_blank" rel="noopener">
+        <div class="ic" style="background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)"><svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 3-3 3 3 0 0 1-3 3zm6-7.9a1.1 1.1 0 1 1-1.1-1.1A1.1 1.1 0 0 1 18 7.1zM21.9 7a5.4 5.4 0 0 0-1.5-3.8A5.4 5.4 0 0 0 16.6 1.7C15.1 1.6 8.9 1.6 7.4 1.7a5.4 5.4 0 0 0-3.8 1.5A5.4 5.4 0 0 0 2.1 7c-.1 1.5-.1 7.7 0 9.2a5.4 5.4 0 0 0 1.5 3.8 5.4 5.4 0 0 0 3.8 1.5c1.5.1 7.7.1 9.2 0a5.4 5.4 0 0 0 3.8-1.5 5.4 5.4 0 0 0 1.5-3.8c.1-1.5.1-7.7 0-9.2z"/></svg></div>
+        <div><small>INSTAGRAM</small><strong>@microyazilimofficial</strong></div></a>
+    </div>
+    <form id="form">
+      <label for="ad">AD SOYAD</label><input id="ad" required placeholder="Adın">
+      <label for="hizmet">HİZMET</label>
+      <select id="hizmet"><option>Web sitesi</option><option>E-ticaret sitesi</option><option>Yazılım / uygulama</option><option>Drone çekimi</option><option>Video editörlüğü</option><option>Grafik / UI-UX</option></select>
+      <label for="mesaj">MESAJ</label><textarea id="mesaj" rows="4" placeholder="Kısaca ne istediğini yaz"></textarea>
+      <button class="btn primary" type="submit">WhatsApp ile gönder</button>
+      <p class="note">Form bilgilerin hiçbir yere kaydedilmez; mesajın WhatsApp'ta açılır, sen gönderirsin.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="mono">&lt;MicroYazılım /&gt;</div>
+  <p style="margin-top:8px">Web sitesi · E-ticaret · Yazılım · Drone çekimi · Video editörlüğü</p>
+  <p style="margin-top:6px">© <span id="yil"></span> MicroYazılım</p>
+</footer>
+
+<a class="wa-float" href="https://wa.me/905388180344" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+</a>
+
+<script>
+// Açılış ekranı
+(function(){
+  const boot=document.getElementById('boot'), log=document.getElementById('bootlog');
+  const lines=['MICRO-BIOS v2.0','> donanım kontrol ediliyor .... OK','> ağ bağlantısı ........... OK','> microyazilim.sys yükleniyor','> HAZIR'];
+  setTimeout(()=>{log.style.opacity=1;let i=0;const t=setInterval(()=>{log.textContent+=lines[i]+'\n';if(++i>=lines.length){clearInterval(t);setTimeout(()=>boot.classList.add('done'),350)}},170)},650);
+})();
+
+// Matrix kod yağmuru
+(function(){
+  const c=document.getElementById('matrix'), x=c.getContext('2d');
+  const chars='01アイウエオカキクケコ<>/{}[]=+*#$%&MICROYAZILIM'.split('');
+  let w,h,cols,drops,fs=16;
+  function size(){w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.floor(w/fs);drops=Array.from({length:cols},()=>Math.random()*-h/fs)}
+  size();addEventListener('resize',size);
+  function draw(){
+    x.fillStyle='rgba(0,0,0,.08)';x.fillRect(0,0,w,h);
+    x.font=fs+'px JetBrains Mono, monospace';
+    for(let i=0;i<cols;i++){
+      const ch=chars[Math.random()*chars.length|0], y=drops[i]*fs;
+      const r=Math.random();
+      x.fillStyle=r>.975?'#ffffff':r>.5?'#1e8bff':'#4fd2ff';
+      x.fillText(ch,i*fs,y);
+      if(y>h&&Math.random()>.975)drops[i]=0;
+      drops[i]+=1;
+    }
+  }
+  setInterval(draw,45);
+})();
+
+// Yazılan alt başlık
+(function(){
+  const el=document.getElementById('typed');
+  const words=['> web_sitesi.olustur()','> e_ticaret.yayinla()','> drone.cekim("4K")','> video.kurgula("reels")','> yazilim.gelistir()'];
+  let wi=0,ci=0,del=false;
+  (function tick(){
+    const wd=words[wi];
+    el.textContent=wd.slice(0,ci);
+    if(!del&&ci<wd.length)ci++; else if(!del){del=true;return setTimeout(tick,1400)}
+    else if(ci>0)ci--; else{del=false;wi=(wi+1)%words.length}
+    setTimeout(tick,del?35:70);
+  })();
+})();
+
+// Açılıp kapanan bilgisayar ekranı
+(function(){
+  const scr=document.getElementById('screen'), code=document.getElementById('code'), led=document.getElementById('led');
+  const progs=[
+`<span class="c">// microyazilim.js</span>
+<span class="k">const</span> proje = {
+  tur: <span class="s">"e-ticaret"</span>,
+  odeme: <span class="s">"sanal POS"</span>,
+  mobil: <span class="k">true</span>
+};
+<span class="k">await</span> site.yayinla(proje);
+<span class="s">✔ Site yayında!</span>`,
+`<span class="c"># drone_cekim.py</span>
+<span class="k">from</span> micro <span class="k">import</span> Drone
+d = Drone(kamera=<span class="s">"4K"</span>)
+d.kalk(irtifa=<span class="s">120</span>)
+d.rota([<span class="s">"A"</span>, <span class="s">"B"</span>, <span class="s">"C"</span>])
+d.kaydet()
+<span class="s">✔ Çekim tamamlandı</span>`,
+`<span class="c">&lt;!-- kurgu.timeline --&gt;</span>
+klip_1  ▮▮▮▮▮▯▯
+klip_2  ▯▯▮▮▮▮▮
+muzik   ♪♪♪♪♪♪♪
+altyazi <span class="k">ON</span>
+format  <span class="s">9:16 Reels</span>
+<span class="s">✔ Video dışa aktarıldı</span>`
+  ];
+  let p=0;
+  function show(){code.innerHTML=progs[p];p=(p+1)%progs.length}
+  show();
+  setInterval(()=>{
+    scr.classList.remove('on');scr.classList.add('off');led.classList.add('off');
+    setTimeout(()=>{show();scr.classList.remove('off');void scr.offsetWidth;scr.classList.add('on');led.classList.remove('off')},1300);
+  },5200);
+})();
+
+// Proje filtreleri
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('act',x===b));
+  document.querySelectorAll('.proj').forEach(p=>p.classList.toggle('hide',b.dataset.f!=='hepsi'&&p.dataset.c!==b.dataset.f));
+});
+
+// Form -> WhatsApp
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const t=`Merhaba MicroYazılım, ben ${document.getElementById('ad').value}.\nHizmet: ${document.getElementById('hizmet').value}\n${document.getElementById('mesaj').value}`;
+  window.open('https://wa.me/905388180344?text='+encodeURIComponent(t),'_blank');
+});
+
+// Mobil menü, görünme animasyonu, yıl
+document.getElementById('menuBtn').onclick=()=>document.getElementById('links').classList.toggle('open');
+document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>document.getElementById('links').classList.remove('open'));
+const io=new IntersectionObserver(es=>es.forEach(en=>en.isIntersecting&&en.target.classList.add('in')),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.getElementById('yil').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
